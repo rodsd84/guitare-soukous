@@ -5,6 +5,7 @@ import { esc, renderContent, toast, fmtMin, fmtClock, fmtDate, bar, onLeave } fr
 import { metronomeWidget, tunerWidget, recorderWidget } from './tools.js';
 import { beep } from './audio.js';
 import { syncEnabled, onSyncStatus, signIn, signOut } from './sync.js';
+import { getReminder, reminderStatus } from './reminder.js';
 
 // ---------- Utilitaires de progression ----------
 export function currentModule() {
@@ -40,7 +41,18 @@ export function viewHome(el) {
       : `<span class="badge bad">${-diff} mois de retard</span>`;
   }
 
+  const rem = reminderStatus();
+  const reminderHtml = rem
+    ? `<section class="card reminder-due">
+        <div class="spread"><div><b>⏰ C'est l'heure de ta séance !</b><br><span class="small">${rem.started ? `Bien commencé : encore <b>${rem.left} min</b> pour atteindre ton objectif.` : `Ton créneau de ${getReminder().time} est passé : ${CONFIG.dailyGoalMin} min t'attendent.`}</span></div>
+        <a class="btn primary" href="#/seance">▶ Y aller</a></div>
+      </section>`
+    : !getReminder()
+      ? `<section class="card"><div class="spread"><span class="small">⏰ <b>Pas encore de rappel quotidien.</b> Choisis ton créneau fixe pour ne jamais oublier.</span><a class="btn small" href="#/rappel">Configurer</a></div></section>`
+      : '';
+
   el.innerHTML = `
+    ${reminderHtml ? `<div style="margin-bottom:16px">${reminderHtml}</div>` : ''}
     <section class="card hero">
       <div class="kicker">Niveau ${cur.level.num} · ${esc(cur.level.title)} · Mois ${cur.month}/12</div>
       <h1 style="margin-top:6px">${esc(cur.title)}</h1>
@@ -444,7 +456,10 @@ function minutesChart() {
 // =================================================== RÉGLAGES (dans Progrès)
 function settings(el) {
   const st = getState();
+  const rem = getReminder();
   el.innerHTML = `
+    <h2>Rappel quotidien</h2>
+    <div class="spread"><span class="small">${rem ? `⏰ Chaque ${rem.days.length === 7 ? 'jour' : 'jour choisi'} à <b>${esc(rem.time)}</b>` : '<span class="muted">Aucun rappel configuré.</span>'}</span><a class="btn small" href="#/rappel">${rem ? 'Modifier' : 'Configurer'}</a></div>
     <h2>Sauvegarde et synchronisation</h2>
     <div data-sync class="stack"></div>
     <h3>Sauvegarde manuelle</h3>

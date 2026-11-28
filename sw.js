@@ -1,6 +1,6 @@
 // Service worker : permet l'utilisation hors ligne et l'installation comme appli.
 // Incrémenter VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `guitare-${VERSION}`;
 const SHELL = [
   './',
@@ -17,6 +17,7 @@ const SHELL = [
   './js/eval.js',
   './js/sync.js',
   './js/config.js',
+  './js/reminder.js',
   './js/data/program.js',
   './js/data/chords.js',
   './js/data/level1.js',
@@ -39,7 +40,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' }) // toujours revalider auprès du serveur : les mises à jour arrivent tout de suite
       .then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy));

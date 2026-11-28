@@ -1,5 +1,6 @@
 import { viewHome, viewLevels, viewModule, viewLesson, viewSession, viewTools, viewJournal, viewProgress } from './views.js';
 import { renderEval } from './eval.js';
+import { viewReminder } from './reminder.js';
 import { runCleanups } from './ui.js';
 import { onChange } from './store.js';
 import { initSync } from './sync.js';
@@ -16,6 +17,7 @@ const routes = [
   [/^\/outils$/, 'outils', () => viewTools(app)],
   [/^\/journal$/, 'journal', () => viewJournal(app)],
   [/^\/progres$/, 'progres', () => viewProgress(app)],
+  [/^\/rappel$/, 'progres', () => viewReminder(app)],
 ];
 
 // Vues qui se mettent à jour automatiquement si les données changent (ex. synchronisation)

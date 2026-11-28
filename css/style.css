@@ -107,7 +107,8 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; outline: none;
 .crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 8px; }
 .crumbs a { color: var(--muted); }
 .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; font-weight: 700; color: var(--accent); }
-.hero { background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.reminder-due { background: var(--accent-soft); border-color: var(--accent); }
+.hero {background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
 
 /* ===== Boutons ===== */
 .btn {
