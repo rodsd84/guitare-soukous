@@ -1,12 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1b1410"/>
-  <circle cx="256" cy="300" r="120" fill="#e0a43a"/>
-  <circle cx="256" cy="300" r="44" fill="#1b1410"/>
-  <rect x="240" y="60" width="32" height="200" rx="8" fill="#f4e6cf"/>
-  <rect x="226" y="40" width="60" height="44" rx="10" fill="#c8562b"/>
-  <g stroke="#1b1410" stroke-width="5">
-    <line x1="246" y1="90" x2="246" y2="420"/>
-    <line x1="256" y1="90" x2="256" y2="420"/>
-    <line x1="266" y1="90" x2="266" y2="420"/>
+  <title>Mon parcours guitare</title>
+  <rect width="512" height="512" rx="112" fill="#13233f"/>
+  <g stroke="#f4e6cf" stroke-width="10">
+    <line x1="130" y1="130" x2="170" y2="130"/><line x1="130" y1="190" x2="180" y2="190"/><line x1="130" y1="250" x2="192" y2="250"/>
+    <line x1="382" y1="130" x2="342" y2="130"/><line x1="382" y1="190" x2="332" y2="190"/><line x1="382" y1="250" x2="320" y2="250"/>
   </g>
+  <g fill="#f4e6cf">
+    <circle cx="118" cy="130" r="22"/><circle cx="118" cy="190" r="22"/><circle cx="118" cy="250" r="22"/>
+    <circle cx="394" cy="130" r="22"/><circle cx="394" cy="190" r="22"/><circle cx="394" cy="250" r="22"/>
+  </g>
+  <path d="M200 512L200 300L158 112Q156 64 204 64L308 64Q356 64 354 112L312 300L312 512Z" fill="#e0a43a"/>
+  <rect x="196" y="296" width="120" height="12" fill="#f4e6cf"/>
+  <g stroke="#13233f" stroke-width="4"><line x1="212" y1="400" x2="300" y2="400"/><line x1="212" y1="480" x2="300" y2="480"/></g>
+  <g stroke="#1b1410" stroke-width="3.5" fill="none">
+    <polyline points="190,130 216,302 216,512"/><polyline points="196,190 234,302 234,512"/><polyline points="204,250 252,302 252,512"/>
+    <polyline points="322,130 296,302 296,512"/><polyline points="316,190 278,302 278,512"/><polyline points="308,250 264,302 264,512"/>
+  </g>
+  <g fill="#1b1410">
+    <circle cx="190" cy="130" r="8"/><circle cx="196" cy="190" r="8"/><circle cx="204" cy="250" r="8"/>
+    <circle cx="322" cy="130" r="8"/><circle cx="316" cy="190" r="8"/><circle cx="308" cy="250" r="8"/>
+  </g>
+  <polygon points="256,72 263.1,92.3 284.5,92.7 267.4,105.7 273.6,126.3 256,114 238.4,126.3 244.6,105.7 227.5,92.7 248.9,92.3" fill="#d3242c"/>
 </svg>

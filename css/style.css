@@ -68,7 +68,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--border);
 }
 .brand { font-weight: 700; text-decoration: none; color: var(--text); white-space: nowrap; }
-.brand-mark { color: var(--accent); }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-logo { width: 30px; height: 30px; border-radius: 7px; display: block; }
 .mainnav { display: none; gap: 4px; flex-wrap: wrap; }
 .mainnav a { text-decoration: none; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-weight: 500; }
 .mainnav a.active { background: var(--accent-soft); color: var(--accent); }
