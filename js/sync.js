@@ -43,6 +43,13 @@ export async function signIn(email) {
   const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
   if (error) throw error;
 }
+// Connexion avec le code reçu par e-mail : fonctionne dans l'appli installée sur iPhone/iPad,
+// sans avoir à ouvrir le lien (qui, lui, s'ouvre dans Safari).
+export async function verifyCode(email, code) {
+  if (!client) throw new Error('Synchronisation non configurée');
+  const { error } = await client.auth.verifyOtp({ email, token: code.replace(/\s/g, ''), type: 'email' });
+  if (error) throw error;
+}
 export async function signOut() { if (client) await client.auth.signOut(); }
 
 async function pull() {

@@ -4,7 +4,7 @@ import { CONFIG } from './config.js';
 import { esc, renderContent, toast, fmtMin, fmtClock, fmtDate, bar, onLeave } from './ui.js';
 import { metronomeWidget, tunerWidget, recorderWidget } from './tools.js';
 import { beep } from './audio.js';
-import { syncEnabled, onSyncStatus, signIn, signOut } from './sync.js';
+import { syncEnabled, onSyncStatus, signIn, signOut, verifyCode } from './sync.js';
 import { getReminder, reminderStatus } from './reminder.js';
 
 // ---------- Utilitaires de progression ----------
@@ -454,6 +454,10 @@ function minutesChart() {
 }
 
 // =================================================== RÉGLAGES (dans Progrès)
+function pendingEmail() {
+  try { return sessionStorage.getItem('guitare-login-email') || ''; } catch (e) { return ''; }
+}
+
 function settings(el) {
   const st = getState();
   const rem = getReminder();
@@ -479,13 +483,34 @@ function settings(el) {
       const label = { 'signed-out': 'Non connecté', syncing: 'Synchronisation…', ok: 'Synchronisé', error: 'Erreur de synchronisation', off: 'Désactivée' }[status];
       syncEl.innerHTML = user
         ? `<p><span class="badge ${status === 'error' ? 'bad' : 'good'}">${label}</span> Connecté : <b>${esc(user.email)}</b></p><button class="btn small" data-out>Se déconnecter</button>`
-        : `<p class="small">Connecte-toi avec ton e-mail (même adresse sur tous tes appareils). Tu recevras un lien de connexion.</p>
-           <form class="row" data-login><input type="text" inputmode="email" autocomplete="email" name="email" placeholder="ton@email.com" style="max-width:260px" required><button class="btn primary">Recevoir le lien</button></form>`;
+        : `<p class="small">Connecte-toi avec ton e-mail (même adresse sur tous tes appareils).</p>
+           <form class="row" data-login><input type="text" inputmode="email" autocomplete="email" name="email" placeholder="ton@email.com" style="max-width:260px" required value="${esc(pendingEmail())}"><button class="btn ${pendingEmail() ? '' : 'primary'}">${pendingEmail() ? 'Renvoyer l\'e-mail' : 'Recevoir le code'}</button></form>
+           <form class="stack ${pendingEmail() ? '' : 'hidden'}" data-code style="margin-top:12px">
+             <div><label for="otp">Code reçu par e-mail</label>
+             <div class="row"><input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" name="code" placeholder="123456" maxlength="10" style="max-width:180px;font-size:1.3rem;letter-spacing:.2em" required><button class="btn primary">Se connecter</button></div></div>
+             <p class="small muted">Tape ici le code de l'e-mail. Tu peux aussi cliquer sur le lien de l'e-mail, mais sur iPhone et iPad il s'ouvre dans Safari, pas dans l'appli : utilise plutôt le code.</p>
+           </form>`;
       syncEl.querySelector('[data-out]')?.addEventListener('click', () => signOut());
       syncEl.querySelector('[data-login]')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        try { await signIn(new FormData(e.target).get('email')); toast('Lien envoyé : regarde tes e-mails'); }
-        catch (err) { toast('Erreur : ' + err.message, 4000); }
+        const email = String(new FormData(e.target).get('email')).trim();
+        try {
+          await signIn(email);
+          try { sessionStorage.setItem('guitare-login-email', email); } catch (err) { /* */ }
+          toast('E-mail envoyé : regarde ta boîte de réception', 3000);
+          const codeForm = syncEl.querySelector('[data-code]');
+          codeForm.classList.remove('hidden');
+          codeForm.querySelector('input').focus();
+        } catch (err) { toast('Erreur : ' + err.message, 4000); }
+      });
+      syncEl.querySelector('[data-code]')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = String(new FormData(syncEl.querySelector('[data-login]')).get('email')).trim();
+        try {
+          await verifyCode(email, String(new FormData(e.target).get('code')));
+          try { sessionStorage.removeItem('guitare-login-email'); } catch (err) { /* */ }
+          toast('Connecté ✔');
+        } catch (err) { toast('Code incorrect ou expiré. Redemande un e-mail.', 4000); }
       });
     });
   }
