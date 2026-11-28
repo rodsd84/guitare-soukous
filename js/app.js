@@ -25,6 +25,8 @@ let currentKey = '';
 function render() {
   const path = (location.hash.replace(/^#/, '') || '/').split('?')[0];
   runCleanups();
+  // Retour du lien de connexion par e-mail : le jeton est dans l'URL, Supabase le lit puis le retire.
+  if (/access_token=|error_description=/.test(path)) { viewHome(app); return; }
   for (const [re, nav, fn] of routes) {
     const m = path.match(re);
     if (m) {
