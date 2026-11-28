@@ -43,6 +43,19 @@ export async function signIn(email) {
   const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
   if (error) throw error;
 }
+// Connexion par mot de passe : fonctionne dans l'appli installée sur iPhone/iPad (pas besoin d'ouvrir un e-mail).
+export async function signInPassword(email, password) {
+  if (!client) throw new Error('Synchronisation non configurée');
+  const { error } = await client.auth.signInWithPassword({ email, password });
+  if (error) throw error;
+}
+// Définir (ou changer) le mot de passe du compte, une fois connecté (par exemple via le lien sur l'ordinateur).
+export async function setPassword(password) {
+  if (!client) throw new Error('Synchronisation non configurée');
+  const { error } = await client.auth.updateUser({ password });
+  if (error) throw error;
+}
+
 // Connexion avec le code reçu par e-mail : fonctionne dans l'appli installée sur iPhone/iPad,
 // sans avoir à ouvrir le lien (qui, lui, s'ouvre dans Safari).
 export async function verifyCode(email, code) {

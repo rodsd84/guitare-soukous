@@ -210,7 +210,7 @@ input[type=range] { width: 100%; accent-color: var(--accent); }
 
 /* ===== Formulaires / évaluation ===== */
 label { display: block; font-weight: 600; margin-bottom: 4px; }
-input[type=text], input[type=number], input[type=date], select, textarea {
+input[type=text], input[type=password], input[type=time], input[type=number], input[type=date], select, textarea {
   width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); min-height: 44px;
 }
 textarea { min-height: 80px; resize: vertical; }

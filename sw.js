@@ -1,6 +1,6 @@
 // Service worker : permet l'utilisation hors ligne et l'installation comme appli.
 // Incrémenter VERSION à chaque mise à jour du site pour forcer le rafraîchissement.
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `guitare-${VERSION}`;
 const SHELL = [
   './',
