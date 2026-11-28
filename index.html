@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guitare Soukous – Mon parcours</title>
+  <meta name="description" content="Programme personnel d'apprentissage de la guitare, du débutant au soukous, sur 7 ans.">
+  <meta name="theme-color" content="#1b1410">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Guitare">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="brand-mark">♫</span> Mon parcours guitare</a>
+    <nav class="mainnav" aria-label="Navigation principale">
+      <a href="#/" data-nav="home">Accueil</a>
+      <a href="#/niveaux" data-nav="niveaux">Cours</a>
+      <a href="#/seance" data-nav="seance">Séance</a>
+      <a href="#/outils" data-nav="outils">Outils</a>
+      <a href="#/journal" data-nav="journal">Journal</a>
+      <a href="#/progres" data-nav="progres">Progrès</a>
+    </nav>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <nav class="bottomnav" aria-label="Navigation mobile">
+    <a href="#/" data-nav="home"><span>⌂</span>Accueil</a>
+    <a href="#/niveaux" data-nav="niveaux"><span>☰</span>Cours</a>
+    <a href="#/seance" data-nav="seance" class="cta"><span>▶</span>Séance</a>
+    <a href="#/outils" data-nav="outils"><span>♩</span>Outils</a>
+    <a href="#/progres" data-nav="progres"><span>↗</span>Progrès</a>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

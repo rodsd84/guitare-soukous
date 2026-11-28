@@ -1,0 +1,15 @@
+{
+  "name": "Mon parcours guitare – Soukous",
+  "short_name": "Guitare",
+  "description": "Programme personnel d'apprentissage de la guitare sur 7 ans, du débutant au soukous.",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1410",
+  "theme_color": "#1b1410",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
